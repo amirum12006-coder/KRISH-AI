@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission - My College</title>
+
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="admission.css">
+    <style>
+        /* colorful background behind the admission section */
+        
+        .admission-hero {
+            padding: 60px 20px;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(135deg, #6d0202 0%, #b22222 25%, #f39c12 50%, #25a18e 75%, #0b6ea3 100%);
+            background-size: 400% 400%;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(13, 13, 13, 0.12);
+            overflow: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .admission-hero {
+            animation: gradientShift 12s ease infinite;
+        }
+        
+        .admission-hero h1 {
+            margin: 0 0 10px;
+            font-size: 2.2rem;
+            letter-spacing: 0.6px;
+        }
+        
+        .admission-hero p {
+            margin: 0;
+            opacity: 0.95;
+            font-size: 1rem;
+        }
+        /* ---------- New: Form & Student Details colors ---------- */
+        
+        .admission-form-container {
+            max-width: 980px;
+            margin: 22px auto;
+            padding: 22px;
+            background: linear-gradient(180deg, #ffffff 0%, #fbfbff 100%);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(12, 12, 20, 0.06);
+        }
+        
+        .admission-form {
+            gap: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        
+        .form-group {
+            flex: 1 1 45%;
+            min-width: 220px;
+            padding: 12px;
+            border-radius: 10px;
+            transition: transform .18s ease, box-shadow .18s ease;
+            color: #08202a;
+            background: linear-gradient(135deg, rgba(3, 55, 41, 0.04) 0%, rgba(110, 2, 2, 0.03) 100%);
+            border: 1px solid rgba(6, 6, 6, 0.04);
+        }
+        /* alternating soft accents for visual color stripes */
+        
+        .form-row .form-group:nth-child(odd) {
+            background: linear-gradient(135deg, rgba(109, 2, 2, 0.06), rgba(240, 240, 250, 0.02));
+        }
+        
+        .form-row .form-group:nth-child(even) {
+            background: linear-gradient(135deg, rgba(2, 82, 55, 0.05), rgba(250, 250, 255, 0.02));
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #15343a;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="date"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(10, 10, 10, 0.06);
+            background: rgba(255, 255, 255, 0.9);
+            outline: none;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            box-shadow: 0 6px 18px rgba(2, 82, 55, 0.08);
+            border-color: rgba(2, 82, 55, 0.65);
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn {
+            margin-top: 8px;
+            align-self: flex-start;
+            background: linear-gradient(90deg, #6d0202 0%, #025237 100%);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(2, 82, 55, 0.08);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+        }
+        /* responsive tweaks */
+        
+        @media (max-width: 760px) {
+            .form-row {
+                flex-direction: column;
+            }
+            .form-group {
+                flex: 1 1 100%;
+            }
+            .admission-hero {
+                padding: 36px 14px;
+            }
+            .admission-hero h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER (common) -->
+    <?php include "header.html" ?>
+
+    <!-- Admission Section -->
+    <section class="admission-hero">
+
+        <h1>Admission 2025-26</h1>
+        <p>Fill the admission form to apply for your desired course.</p>
+    </section>
+
+    <section class="admission-form-container">
+
+        <form class="admission-form" onsubmit="submitAdmission(event)">
+
+            <h2>Student Details</h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" required>
+                </div>
+            </div>
+
+            <h2>Course Details</h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Select Course</label>
+                    <select required>
+                        <option value="">-- Select --</option>
+                        <option>B.Tech</option>
+                        <option>B.Sc IT</option>
+                        <option>BBA</option>
+                        <option>MBA</option>
+                        <option>BCA</option>
+                        <option>MCA</option>
+                        <option>B.Sc Agriculture</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Admission Year</label>
+                    <select required>
+                        <option>2025</option>
+                        <option>2026</option>
+                        <option>2027</option>
+                    </select>
+                </div>
+            </div>
+
+            <h2>Address Details</h2>
+
+            <div class="form-group">
+                <label>Full Address</label>
+                <textarea required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Application</button>
+
+        </form>
+
+    </section>
+
+    <!-- FOOTER (common) -->
+    <?php include "footer.html" ?>
+
+    <script>
+        function submitAdmission(e) {
+            e.preventDefault();
+            alert("🎉 Your admission form has been submitted successfully!");
+        }
+    </script>
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+
+            <div class="logo">
+                <img src="HHUGV VGVV" alt="">
+                <div class="logo-text">Scope Global Skills University</div>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-box">
+                <h2>SGSU</h2>
+                <p>
+                    A skill-focused university offering industry-driven courses, modern labs, and NEP-aligned education.
+                </p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Faculties</h3>
+                <a>Engineering & Technology Skills</a><br>
+                <a>Management Studies</a><br>
+                <a>Future Skills</a><br>
+                <a>Banking Finance & Commerce</a>
+            </div>
+
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>Email: info@mycollege.com</p>
+                <p>Phone: +91 99999 99999</p>
+                <p>Address: Bhopal, MP</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 My College – All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

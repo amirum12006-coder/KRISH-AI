@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SGSU</title>
+    <!-- use admission.css (new file) -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">SCOPE GLOBAL SKILLS UNIVERSITY</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="admission.html" class="admission-btn">Admission</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h1 style="color: rgb(109, 2, 2);">Welcome to <span>SGSU</span></h1>
+            <p style="color: rgb(0, 3, 2);">Your future starts here with skill-based learning.</p>
+            <button class="btn">Explore Now</button>
+        </div>
+    </section>
+
+    <!-- Admission Bar Section -->
+    <section id="admission" class="admission-bar-section">
+        <h2>Admissions Open — Apply Now</h2>
+        <p class="admission-sub">Join SGSU for industry-focused programs. Fill this quick form to get admissions help.</p>
+        <div class="admission-bar">
+            <form id="admissionForm" class="admission-container" onsubmit="handleAdmissionSubmit(event)">
+                <input type="text" id="applicantName" name="name" placeholder="Full Name" required class="admit-input">
+                <input type="email" id="applicantEmail" name="email" placeholder="Email Address" required class="admit-input">
+                <input type="tel" id="applicantPhone" name="phone" placeholder="Phone Number" required class="admit-input">
+                <select id="applicantProgram" name="program" required class="admit-input">
+                    <option value="">Select Program</option>
+                    <option>Engineering & Technology</option>
+                    <option>Computer Science & IT</option>
+                    <option>Management & Commerce</option>
+                    <option>Medical & Allied Sciences</option>
+                </select>
+                <button type="submit" class="btn btn-apply">Apply Now</button>
+            </form>
+            <div class="admission-result" id="admissionResult" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses">
+        <h2 class="section-title">Our Courses</h2>
+
+        <div class="course-grid">
+
+            <div class="course-card">
+                <h3>Engineering & Technology</h3>
+                <p>Advanced labs & industry-ready curriculum.</p>
+                <a href="#" class="card-btn">Learn More</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Computer Science & IT</h3>
+                <p>AI, ML, Data Science, Cybersecurity & more.</p>
+                <a href="#" class="card-btn">Learn More</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Management & Commerce</h3>
+                <p>Business leadership & financial excellence.</p>
+                <a href="#" class="card-btn">Learn More</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Medical & Allied Sciences</h3>
+                <p>Modern labs & practical learning approach.</p>
+                <a href="#" class="card-btn">Learn More</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2>About Our College</h2>
+            <p>
+                Our college focuses on skill-based education aligned with NEP & NSQF guidelines. We provide industry-linked programs and hands-on experience to make students job-ready.
+            </p>
+            <p>
+                With modern infrastructure, smart classrooms and experienced faculty, we aim to deliver world-class education to all learners. The programs offered at SCOPE Global Skills University span undergraduate, postgraduate, and doctoral levels across diverse
+                faculties, which include Engineering & Technology Skills, Emerging Technologies, Information Technology and Future Skills, Management Skills, Banking Finance & Commerce, Education & Training, Fashion Technology & Interior Design, Medical
+                & Allied Sciences, Agriculture & Allied Technologies, Mass Communication, Humanities & Liberal Arts, and Sustainable Development Studies.
+            </p>
+        </div>
+        <img src="download.jpg" class="about-img">
+    </section>
+    <section id="about1" class="about1">
+        <div class="about-content1">
+            <h2>About Our College</h2>
+            <p>
+                SCOPE Global Skills University (SGSU), Central India’s first skills university, stands tall as the best skills university in Bhopal, Madhya Pradesh, India. Established in the year 2023, it is accredited by the University Grants Commission’s (UGC) 2(f)
+                act, it is part of the AISECT Group, India’s leading social enterprise working towards education and skill development for the last four decades. As one of the top skills universities in India, SGSU offers exceptional real-world practical
+                exposure through internships and apprenticeships, transforming students into industry-ready professionals.
+            </p>
+        </div>
+        <img src="SGSU_Brandimage1.jpg" class="about-img1">
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+
+        <form class="contact-form">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 My College — All Rights Reserved
+    </footer>
+
+    <script>
+        async function handleAdmissionSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('applicantName').value.trim();
+            const email = document.getElementById('applicantEmail').value.trim();
+            const phone = document.getElementById('applicantPhone').value.trim();
+            const program = document.getElementById('applicantProgram').value;
+            const resultEl = document.getElementById('admissionResult');
+
+            if (!name || !email || !phone || !program) {
+                resultEl.textContent = 'Please fill all fields to apply.';
+                resultEl.classList.add('error');
+                setTimeout(() => resultEl.classList.remove('error'), 2500);
+                return;
+            }
+
+            try {
+                const resp = await fetch('/api/admissions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        fullName: name,
+                        email,
+                        phone,
+                        course: program
+                    })
+                });
+                const data = await resp.json();
+                if (resp.ok && data.ok) {
+                    resultEl.textContent = `Thanks, ${name}! Application received. Reference ID: ${data.id || 'N/A'}.`;
+                    resultEl.classList.add('show-admit');
+                    setTimeout(() => document.getElementById('admissionForm').reset(), 1200);
+                } else {
+                    resultEl.textContent = data.error || 'Failed to submit application.';
+                    resultEl.classList.add('error');
+                    setTimeout(() => resultEl.classList.remove('error'), 3500);
+                }
+            } catch (err) {
+                resultEl.textContent = 'Network error. Please try again later.';
+                resultEl.classList.add('error');
+                setTimeout(() => resultEl.classList.remove('error'), 3500);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
